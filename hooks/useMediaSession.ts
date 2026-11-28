@@ -2,7 +2,9 @@ import { useEffect } from "react";
 import { usePlayerStore } from "./usePlayerStore";
 
 export default function useMediaSession() {
-  const { currentTrack, isPlaying, play, pause, resume } = usePlayerStore();
+  const currentTrack = usePlayerStore((s) => s.currentTrack);
+  const pause = usePlayerStore((s) => s.pause);
+  const resume = usePlayerStore((s) => s.resume);
 
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
@@ -22,5 +24,5 @@ export default function useMediaSession() {
       navigator.mediaSession.setActionHandler("play", null);
       navigator.mediaSession.setActionHandler("pause", null);
     };
-  }, [currentTrack, isPlaying, play, pause, resume]);
+  }, [currentTrack, pause, resume]);
 }
